@@ -1,0 +1,7 @@
+# Known failures for dev-scripts/regression-sweep.ps1.
+#
+# Format:
+#   stable filename fragment: short evidence-backed reason
+#
+# Keep this list small and temporary. A listed app that starts passing is
+# reported as FIXED by the sweep and should be removed from this file.

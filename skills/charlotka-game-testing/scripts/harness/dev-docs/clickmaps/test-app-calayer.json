@@ -1,0 +1,38 @@
+{
+  "clickmap_version": 1,
+  "app": {
+    "bundle_identifier": "com.yourcompany.TestApp",
+    "version": "1.0"
+  },
+  "window": { "width": 320, "height": 480 },
+  "capture_source": "composition",
+  "milestone": {
+    "rating": 2,
+    "describes": "Open the CALayer test screen from the TestApp menu."
+  },
+  "steps": [
+    {
+      "id": "test-menu",
+      "action": "wait",
+      "expect": "The CALayer tests button is visible in the menu.",
+      "checkpoint": {
+        "reference": "references/test-app-menu.png",
+        "crop": [100, 327, 220, 353],
+        "threshold": 5,
+        "timeout_seconds": 15
+      }
+    },
+    {
+      "id": "open-calayer-tests",
+      "action": "tap",
+      "at": [150, 340],
+      "expect": "The CALayer tests title is visible.",
+      "checkpoint": {
+        "reference": "references/test-app-calayer.png",
+        "crop": [58, 21, 260, 40],
+        "threshold": 5,
+        "timeout_seconds": 10
+      }
+    }
+  ]
+}

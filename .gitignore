@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+artifacts/
+*.ipa
+*.apk
+*.sav
+*.log
+.env*
+!.env.example
+superduper_sandbox/
+superduper_diagnostics/

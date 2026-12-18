@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "https://github.com/joewebkid/SuperDuper",
+  "sourceRevision": "f8d2fecbea5efd8c8cee18ffb3c9f41445efcd12",
+  "includesUncommittedSourceChanges": true,
+  "files": [
+    {
+      "source": "dev-scripts/game-test.py",
+      "packaged": "scripts/harness/dev-scripts/game-test.py",
+      "sourceSha256": "4ad4cb4733412265d2bf95dbd34f067a106452d58e81c794c892cc7bb8864827",
+      "packagedSha256": "4ad4cb4733412265d2bf95dbd34f067a106452d58e81c794c892cc7bb8864827",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/run-clickmap.py",
+      "packaged": "scripts/harness/dev-scripts/run-clickmap.py",
+      "sourceSha256": "0fa105b8233e61120baa7ce95db84051ec752e1dd05e45dc5545197c1c26a484",
+      "packagedSha256": "67b58025969cfad361d2914a041ce789b465fba6750e24f36966360b82e2b773",
+      "adaptedForPackaging": true
+    },
+    {
+      "source": "dev-scripts/discover-ui.py",
+      "packaged": "scripts/harness/dev-scripts/discover-ui.py",
+      "sourceSha256": "6d67316249be1813ac677b062b701372119005414bf2d9fde0c6465eeea9879d",
+      "packagedSha256": "6d67316249be1813ac677b062b701372119005414bf2d9fde0c6465eeea9879d",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/ui-vision.py",
+      "packaged": "scripts/harness/dev-scripts/ui-vision.py",
+      "sourceSha256": "d81bf8fabfd115828201feb1e41cb182a7f9b73d48f2d2b37d0fb0c46005547f",
+      "packagedSha256": "d81bf8fabfd115828201feb1e41cb182a7f9b73d48f2d2b37d0fb0c46005547f",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/windows-ocr.ps1",
+      "packaged": "scripts/harness/dev-scripts/windows-ocr.ps1",
+      "sourceSha256": "466e3c791fcaf93df01ea632143f008375009fbc48d2cfbf7a374c69b0ffad67",
+      "packagedSha256": "466e3c791fcaf93df01ea632143f008375009fbc48d2cfbf7a374c69b0ffad67",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/check-game-testing.py",
+      "packaged": "scripts/harness/dev-scripts/check-game-testing.py",
+      "sourceSha256": "92b91dee0b2feda6929817b6c41422f2b36f3fcc6b35f7ad8d9f5268da019ef5",
+      "packagedSha256": "bd86eb04c50c002e560c179e186072d9929a214fcafda43f5b38db32b8366716",
+      "adaptedForPackaging": true
+    },
+    {
+      "source": "dev-scripts/clickmap.ps1",
+      "packaged": "scripts/harness/dev-scripts/clickmap.ps1",
+      "sourceSha256": "e358c8393078f1d63433bd21309d84a3a7ddadd2dd3e17ef089610fc328138d0",
+      "packagedSha256": "c0278d2bec3ec7d62df01d7bb12f8c768afb1e652dd7f1b24451db68a4fd938e",
+      "adaptedForPackaging": true
+    },
+    {
+      "source": "dev-scripts/harness-process.ps1",
+      "packaged": "scripts/harness/dev-scripts/harness-process.ps1",
+      "sourceSha256": "62588739c736abc55e8a028a5b15813fd91280451e81f88df556d9c80ceecca1",
+      "packagedSha256": "62588739c736abc55e8a028a5b15813fd91280451e81f88df556d9c80ceecca1",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/regression-sweep.ps1",
+      "packaged": "scripts/harness/dev-scripts/regression-sweep.ps1",
+      "sourceSha256": "fc328abfce2fa6f043d6c512896718e9dee8244da8d6f0b0b3fc093daa60cf49",
+      "packagedSha256": "3e68c71dac3a4c08cd90a0f6d519de75311fef2b5f9096697aaae76b4386f09e",
+      "adaptedForPackaging": true
+    },
+    {
+      "source": "dev-scripts/regression-sweep-known-bad.txt",
+      "packaged": "scripts/harness/dev-scripts/regression-sweep-known-bad.txt",
+      "sourceSha256": "d083aedd4dc0192b28d05447cec55f41c2be3eef834fc52d0e2fd5582c6f5ed3",
+      "packagedSha256": "d083aedd4dc0192b28d05447cec55f41c2be3eef834fc52d0e2fd5582c6f5ed3",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/app-library-audit.py",
+      "packaged": "scripts/harness/dev-scripts/app-library-audit.py",
+      "sourceSha256": "159ac23c2c626d983415ecfb0ed58922a9e69c2800d8dce30f5e59fd745356ab",
+      "packagedSha256": "159ac23c2c626d983415ecfb0ed58922a9e69c2800d8dce30f5e59fd745356ab",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/test-save-state.ps1",
+      "packaged": "scripts/harness/dev-scripts/test-save-state.ps1",
+      "sourceSha256": "5e067ae44702cfcc38fd3521485b5c710a5c67d2d658f778750d3823be699191",
+      "packagedSha256": "9b59882e8bcddc520223fa24d43a7bd2bb459e4e7c5912bbe83220144a350f32",
+      "adaptedForPackaging": true
+    },
+    {
+      "source": "dev-scripts/validate-save-state-run.py",
+      "packaged": "scripts/harness/dev-scripts/validate-save-state-run.py",
+      "sourceSha256": "3bd09d3b0b2fb116e65603fa682970adced54053ee314cb1251e99ced1c022e7",
+      "packagedSha256": "3bd09d3b0b2fb116e65603fa682970adced54053ee314cb1251e99ced1c022e7",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/with-phone-game-test.ps1",
+      "packaged": "scripts/harness/dev-scripts/with-phone-game-test.ps1",
+      "sourceSha256": "9a57f45eec2668afe2b511714f5b6d86d9d60b60712664b4fbdfb1ab8fd5a8cd",
+      "packagedSha256": "9a57f45eec2668afe2b511714f5b6d86d9d60b60712664b4fbdfb1ab8fd5a8cd",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/capture-gof1-pair.py",
+      "packaged": "scripts/harness/dev-scripts/capture-gof1-pair.py",
+      "sourceSha256": "0be1a69828255d89ef3b4c1dc1c137d374c7eb8f9be17bf290cf7757ec7e5c01",
+      "packagedSha256": "83fb36896f2591518c6fb7a46fbc3a0489ea10d98814253d773b5bb99e188c7d",
+      "adaptedForPackaging": true
+    },
+    {
+      "source": "dev-scripts/performance_ab.py",
+      "packaged": "scripts/harness/dev-scripts/performance_ab.py",
+      "sourceSha256": "172af8f7e5f5f282f60fd4060e160f387f584ff166f3112d578fb5c2aeeaa6ca",
+      "packagedSha256": "172af8f7e5f5f282f60fd4060e160f387f584ff166f3112d578fb5c2aeeaa6ca",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/test_performance_ab.py",
+      "packaged": "scripts/harness/dev-scripts/test_performance_ab.py",
+      "sourceSha256": "6992be353ce91ea0944264467f9905474e970df772e13f3ed96ab30462808380",
+      "packagedSha256": "6992be353ce91ea0944264467f9905474e970df772e13f3ed96ab30462808380",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/compare-runtime-logs.py",
+      "packaged": "scripts/harness/dev-scripts/compare-runtime-logs.py",
+      "sourceSha256": "3e79f87191903af31ceaed6e2e08cf76a5ab12ac877c07e5210ed62350961154",
+      "packagedSha256": "3e79f87191903af31ceaed6e2e08cf76a5ab12ac877c07e5210ed62350961154",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/tests/test_game_test.py",
+      "packaged": "scripts/harness/dev-scripts/tests/test_game_test.py",
+      "sourceSha256": "3a17645829a500bd3b46f273eed823b430cd61ea9ebb5b950a61e0b99f77febf",
+      "packagedSha256": "3a17645829a500bd3b46f273eed823b430cd61ea9ebb5b950a61e0b99f77febf",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/tests/test_game_test_panel.py",
+      "packaged": "scripts/harness/dev-scripts/tests/test_game_test_panel.py",
+      "sourceSha256": "5a800c8195b646c0c81cd26f4ce2e02c793eca66a27f1a1a6d3b07b6c2323fdb",
+      "packagedSha256": "54ac4c21f83681b5a3d985ad145f52e7a3e48a25466658363ad5aaf4bf6d80ee",
+      "adaptedForPackaging": true
+    },
+    {
+      "source": "dev-scripts/tests/test_run_clickmap.py",
+      "packaged": "scripts/harness/dev-scripts/tests/test_run_clickmap.py",
+      "sourceSha256": "499923bdf6b8751696b4ed4ae2760a53733f70aa963e0ee984075dc90addedf0",
+      "packagedSha256": "499923bdf6b8751696b4ed4ae2760a53733f70aa963e0ee984075dc90addedf0",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/tests/test_ui_discovery.py",
+      "packaged": "scripts/harness/dev-scripts/tests/test_ui_discovery.py",
+      "sourceSha256": "88c0c4af387f01ed567b32bab337a7ae29ccc049f1d3b4e00fa4c5d84a594dcd",
+      "packagedSha256": "88c0c4af387f01ed567b32bab337a7ae29ccc049f1d3b4e00fa4c5d84a594dcd",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/tests/test_app_library_audit.py",
+      "packaged": "scripts/harness/dev-scripts/tests/test_app_library_audit.py",
+      "sourceSha256": "8b1c3b18af4f2fe3eaf33c906e09978ca32a535834392b9cd5c2cb54719c18d8",
+      "packagedSha256": "8b1c3b18af4f2fe3eaf33c906e09978ca32a535834392b9cd5c2cb54719c18d8",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/tests/test_validate_save_state_run.py",
+      "packaged": "scripts/harness/dev-scripts/tests/test_validate_save_state_run.py",
+      "sourceSha256": "1dd31463b12d1ec720b6d7f8b81fa0ce516945bbe21ecefd93d94f1f8adf2658",
+      "packagedSha256": "e93c03be2981335ddeb3ba58aae86889a66c622b0802ff4d68717a0e33eb4bb0",
+      "adaptedForPackaging": true
+    },
+    {
+      "source": "dev-scripts/tests/test_capture_gof1_pair.py",
+      "packaged": "scripts/harness/dev-scripts/tests/test_capture_gof1_pair.py",
+      "sourceSha256": "78aecfe9843dfe552e98c7832a9a0c8f7a1fb3252808deb4fb74d9f1d941c5c7",
+      "packagedSha256": "78aecfe9843dfe552e98c7832a9a0c8f7a1fb3252808deb4fb74d9f1d941c5c7",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/tests/test_compare_runtime_logs.py",
+      "packaged": "scripts/harness/dev-scripts/tests/test_compare_runtime_logs.py",
+      "sourceSha256": "784a14d5f4e414f69e895223a6416c62b260979b8eca87b65e06b85b12b6a088",
+      "packagedSha256": "784a14d5f4e414f69e895223a6416c62b260979b8eca87b65e06b85b12b6a088",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/tests/test-with-phone-game-test.ps1",
+      "packaged": "scripts/harness/dev-scripts/tests/test-with-phone-game-test.ps1",
+      "sourceSha256": "ea849426591eb1484c3a3701d1f125c251c0a6d51b54eddf32f995c6c70be17b",
+      "packagedSha256": "ea849426591eb1484c3a3701d1f125c251c0a6d51b54eddf32f995c6c70be17b",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-scripts/tests/test-harness-process.ps1",
+      "packaged": "scripts/harness/dev-scripts/tests/test-harness-process.ps1",
+      "sourceSha256": "9345800e474dd42792231786b2316ba49850b7b42439d8d460db3a050ba4d399",
+      "packagedSha256": "12ba3fa8108c92ce1ecb7c736f8e2ebd54751637ce8afb46a62aa5e0cb274fca",
+      "adaptedForPackaging": true
+    },
+    {
+      "source": "dev-scripts/tests/fixtures/offline_game.py",
+      "packaged": "scripts/harness/dev-scripts/tests/fixtures/offline_game.py",
+      "sourceSha256": "f1135e566fd958baee4731cf31e3fa7a5ca5a88d1c6008b750efa3cac5efffd1",
+      "packagedSha256": "f1135e566fd958baee4731cf31e3fa7a5ca5a88d1c6008b750efa3cac5efffd1",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-docs/clickmaps/schema.json",
+      "packaged": "scripts/harness/dev-docs/clickmaps/schema.json",
+      "sourceSha256": "3ba88131e485fda213b230df44955666fbbfe7b4ec6d8e4a1c360c6dbfcda75c",
+      "packagedSha256": "3ba88131e485fda213b230df44955666fbbfe7b4ec6d8e4a1c360c6dbfcda75c",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-docs/clickmaps/protocol.md",
+      "packaged": "scripts/harness/dev-docs/clickmaps/protocol.md",
+      "sourceSha256": "2cb6cacadf6251dc082099f3446e67ea1166f66d4a4446b5bed6bb14549c7fba",
+      "packagedSha256": "2cb6cacadf6251dc082099f3446e67ea1166f66d4a4446b5bed6bb14549c7fba",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-docs/clickmaps/test-app-calayer.json",
+      "packaged": "scripts/harness/dev-docs/clickmaps/test-app-calayer.json",
+      "sourceSha256": "fc83e89f658571dc4b003b95cfaa3ec5be9b5e2e32663d54e72cfdd12560c8f6",
+      "packagedSha256": "fc83e89f658571dc4b003b95cfaa3ec5be9b5e2e32663d54e72cfdd12560c8f6",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-docs/clickmaps/references/test-app-menu.png",
+      "packaged": "scripts/harness/dev-docs/clickmaps/references/test-app-menu.png",
+      "sourceSha256": "cb08930af1f4a8b1b75d9e73183d4cf2eb1f9917aad1a6633dcb931d5f786a9a",
+      "packagedSha256": "cb08930af1f4a8b1b75d9e73183d4cf2eb1f9917aad1a6633dcb931d5f786a9a",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-docs/clickmaps/references/test-app-calayer.png",
+      "packaged": "scripts/harness/dev-docs/clickmaps/references/test-app-calayer.png",
+      "sourceSha256": "de16bd1acfa7e84616282ee69031bdfeab6dda6417eb1d6c95be1a4d2e342bf1",
+      "packagedSha256": "de16bd1acfa7e84616282ee69031bdfeab6dda6417eb1d6c95be1a4d2e342bf1",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-docs/testing/test-app-ui-map.json",
+      "packaged": "scripts/harness/dev-docs/testing/test-app-ui-map.json",
+      "sourceSha256": "b044f98b239b3a8dd802c1aa035d55c1e11272d6fa5c7677bb98b64b0539a098",
+      "packagedSha256": "b044f98b239b3a8dd802c1aa035d55c1e11272d6fa5c7677bb98b64b0539a098",
+      "adaptedForPackaging": false
+    },
+    {
+      "source": "dev-docs/testing/README.md",
+      "packaged": "scripts/harness/dev-docs/testing/README.md",
+      "sourceSha256": "53678de285c6974f0aad6bc85fcb4ea9187921b587ed87f2954572d8764f0aee",
+      "packagedSha256": "53678de285c6974f0aad6bc85fcb4ea9187921b587ed87f2954572d8764f0aee",
+      "adaptedForPackaging": false
+    }
+  ]
+}
