@@ -143,7 +143,8 @@ class Discovery:
     def crawl(self, create, report):
         backend = create(self.directory / 'session')
         try:
-            backend.size = backend.replay.until(lambda: runner.client_size(backend.process.pid), self.deadline, 'no emulator client')
+            backend.size = (backend.frame(self.deadline).size if getattr(self.args, 'target', None) else
+                backend.replay.until(lambda: runner.client_size(backend.process.pid), self.deadline, 'no emulator client'))
             backend.replay.size = backend.size
             self.base = {**self.base, 'window': dict(zip(('width', 'height'), backend.size)), 'capture_rotation': self.orient(backend)}
             observation = self.observation(backend)
@@ -229,14 +230,19 @@ def execute(args):
     crawler = Discovery(args, directory, deadline)
     backend = None
     try:
-        identity = runner.identify(args.exe, args.app, directory, min(30, args.timeout))
+        if getattr(args, 'target', None):
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+            from emutest import identity as app_identity
+            identity = app_identity(args.app)
+        else:
+            identity = runner.identify(args.exe, args.app, directory, min(30, args.timeout))
         crawler.base = {'app': {'bundle_identifier': identity['identifier'], 'version': identity['version']},
                         'window': {'width': 1, 'height': 1}, 'options': args.option,
                         'capture_source': args.capture_source}
-        report['app'] = {**identity, 'exe_sha256': runner.sha256(args.exe), 'ipa_sha256': runner.sha256(args.app) if args.app.is_file() else None}
+        report['app'] = {**identity, 'exe_sha256': runner.sha256(args.exe) if args.exe else None, 'ipa_sha256': runner.sha256(args.app) if args.app.is_file() else None}
         def create(folder):
             folder.mkdir(exist_ok=True)
-            return game.Desktop(args, SimpleNamespace(data=crawler.base), folder, deadline)
+            return game.make_desktop(args, SimpleNamespace(data=crawler.base), folder, deadline)
         mapping, route, target = crawler.crawl(create, report)
         report.update(route=str(route), interface_map=str(directory / 'interface-map.json'),
                       map_html='interface-map.html', states=len(crawler.states), transitions=len(crawler.transitions), phase='verification')
@@ -289,7 +295,8 @@ def execute(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--app', type=Path, required=True)
-    parser.add_argument('--exe', type=Path, required=True)
+    parser.add_argument('--exe', type=Path)
+    parser.add_argument('--target', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--sandbox', type=Path)
     parser.add_argument('--option', action='append', default=[])
@@ -303,11 +310,13 @@ def main():
     parser.add_argument('--max-states', type=int, default=10)
     parser.add_argument('--background', action='store_true')
     args = parser.parse_args()
-    for key in ('app', 'exe', 'out', 'sandbox'):
+    for key in ('app', 'exe', 'out', 'sandbox', 'target'):
         if getattr(args, key) is not None:
             setattr(args, key, getattr(args, key).resolve())
     if os.name != 'nt':
         parser.error('requires local Windows OCR and graphical session')
+    if not args.exe and not args.target:
+        parser.error('provide --exe or a neutral --target adapter')
     if args.out.exists() or not 1 <= args.max_actions <= 1000 or not 1 <= args.max_states <= 1000:
         parser.error('use a new --out and budgets in 1..1000')
     if args.sandbox and (not args.sandbox.is_dir() or args.out.is_relative_to(args.sandbox)):

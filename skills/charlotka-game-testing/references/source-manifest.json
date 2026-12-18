@@ -8,8 +8,8 @@
       "source": "dev-scripts/game-test.py",
       "packaged": "scripts/harness/dev-scripts/game-test.py",
       "sourceSha256": "4ad4cb4733412265d2bf95dbd34f067a106452d58e81c794c892cc7bb8864827",
-      "packagedSha256": "4ad4cb4733412265d2bf95dbd34f067a106452d58e81c794c892cc7bb8864827",
-      "adaptedForPackaging": false
+      "packagedSha256": "96317d893c42d0aad47bee7573290d9a354a653b795779115c21b6e8e5552b4e",
+      "adaptedForPackaging": true
     },
     {
       "source": "dev-scripts/run-clickmap.py",
@@ -22,8 +22,8 @@
       "source": "dev-scripts/discover-ui.py",
       "packaged": "scripts/harness/dev-scripts/discover-ui.py",
       "sourceSha256": "6d67316249be1813ac677b062b701372119005414bf2d9fde0c6465eeea9879d",
-      "packagedSha256": "6d67316249be1813ac677b062b701372119005414bf2d9fde0c6465eeea9879d",
-      "adaptedForPackaging": false
+      "packagedSha256": "8fe3727023aa83cf5a250ccfb6f30d3f3b7e767e8f68fe8048ed8e19d58d7df8",
+      "adaptedForPackaging": true
     },
     {
       "source": "dev-scripts/ui-vision.py",
@@ -141,7 +141,7 @@
       "source": "dev-scripts/tests/test_game_test_panel.py",
       "packaged": "scripts/harness/dev-scripts/tests/test_game_test_panel.py",
       "sourceSha256": "5a800c8195b646c0c81cd26f4ce2e02c793eca66a27f1a1a6d3b07b6c2323fdb",
-      "packagedSha256": "54ac4c21f83681b5a3d985ad145f52e7a3e48a25466658363ad5aaf4bf6d80ee",
+      "packagedSha256": "1278d2ffdca59361bb49227984af43a83fb12f55c878d0dce09c3bdc05472232",
       "adaptedForPackaging": true
     },
     {
@@ -253,8 +253,8 @@
       "source": "dev-docs/testing/README.md",
       "packaged": "scripts/harness/dev-docs/testing/README.md",
       "sourceSha256": "53678de285c6974f0aad6bc85fcb4ea9187921b587ed87f2954572d8764f0aee",
-      "packagedSha256": "53678de285c6974f0aad6bc85fcb4ea9187921b587ed87f2954572d8764f0aee",
-      "adaptedForPackaging": false
+      "packagedSha256": "13f29a13264243de144ec7926a5290ce79559b163ed36bd95c5fa62f9ecda6d4",
+      "adaptedForPackaging": true
     }
   ]
 }

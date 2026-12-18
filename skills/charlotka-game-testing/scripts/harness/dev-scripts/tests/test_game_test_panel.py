@@ -47,10 +47,10 @@ class RecordingPanelTests(unittest.TestCase):
                             lambda: controls['→'].event_generate('<ButtonRelease-1>', x=2, y=2),
                             lambda: canvas.event_generate('<ButtonPress-1>', x=160, y=180),
                             lambda: canvas.event_generate('<ButtonRelease-1>', x=160, y=180),
-                            lambda: controls['Контрольная точка'].invoke(),
+                            lambda: controls['Checkpoint'].invoke(),
                             lambda: canvas.event_generate('<ButtonPress-1>', x=160, y=180),
                             lambda: canvas.event_generate('<ButtonRelease-1>', x=160, y=180),
-                            lambda: controls['Завершить'].invoke()]
+                            lambda: controls['Finish'].invoke()]
                 for index, command in enumerate(commands):
                     root.after(80 * index, command)
             root.after(250, drive)

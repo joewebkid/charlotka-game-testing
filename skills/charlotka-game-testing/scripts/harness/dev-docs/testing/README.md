@@ -1,194 +1,67 @@
-# Тестирование без телефона
+# Recording, exploration and replay
 
-Два режима создания теста используют clickmap v1 и один механизм проверок:
-запись действий через панель и самостоятельное исследование заданной карты.
-Добавлен `discover`: построение карты по живым кадрам без исходного JSON,
-эталонных изображений и заранее записанных координат.
-Python 3.11+, Pillow; для панели нужен Tkinter. Эти зависимости проверены
-в локальной Windows-среде. Новые облачные сервисы и ключи не требуются.
+[Russian v1 guide](README.ru.md). For version 2 adapters/automatic setup see
+[the primary workflow](../../../../references/workflow.md).
 
-## Проверить инфраструктуру целиком
+Two modes produce the same clickmap v1 replay format: panel recording and
+bounded exploration of a prepared state map. Windows OCR discovery can also
+build a map from text-menu observations without seed coordinates. These tools
+do not automatically solve arbitrary games or infer full compatibility.
 
-Из корня репозитория, с новым каталогом результата:
+## Run
 
-```powershell
-python dev-scripts/check-game-testing.py --out artifacts/offline-check-01
+```
+testing.py record --map ui-map.json --target target.json --app APP --out NEW_DIR
+testing.py explore --map ui-map.json --target target.json --app APP --out NEW_DIR
+testing.py replay --map ui-map.json --route route.json --target target.json --app APP --out NEW_DIR
+testing.py discover --target target.json --app APP --out NEW_DIR --timeout 120 --max-states 5 --max-actions 12
 ```
 
-Команда проверяет оба режима на искусственном приложении, отрицательные
-результаты, панель записи в Windows, десять повторов и отдельный фоновый
-процесс. Под Linux тест панели пропускается; остальные фикстуры не требуют GUI.
-Положительный результат фикстуры не подтверждает работоспособность игры.
+Without --target the historical Windows Charlotka --exe adapter remains available.
+Run through the managed Python installed by setup. Interactive record must run
+in foreground. Other modes accept --background and leave a bounded worker/report.
+Use a new --out every time; optional --sandbox is copied and never used in place.
 
-Для проверки реального Windows TestApp укажите существующий exe с диагностическим
-вводом и frame capture. Скрипт не собирает эмулятор, не обращается к ADB
-и не меняет пользовательские игровые данные:
+## UI map version 1
 
-```powershell
-python dev-scripts/check-game-testing.py --out artifacts/offline-desktop-01 `
-    --desktop-exe artifacts/gof3d-widescreen-20261210/candidate.exe
+The map has app, window, options/capture_source, states, start, goal and actions.
+Each state has reference/crop/threshold/timeout_seconds or OCR anchors.
+An action's on list limits where it can be attempted; destination transitions
+are discovered, not assumed. Repeated actions, time and state counts are bounded.
+Unknown/ambiguous screens stop with evidence. The exported route is verified in
+a separate process from the same initial copy; candidates are not silently promoted.
+
+## Recorded events
+
+The panel records its own pointer events and virtual SDL controls, not global
+physical input. JSONL can provide timed events directly:
+
 ```
-
-Этот путь — исторический exe с известным хешем; его проверка не подтверждает
-сборку текущего Rust-дерева. Прогон использует tests/TestApp.app и отдельные
-пустые sandbox-каталоги. Для другого exe с той же возможностью укажите его путь.
-
-## Карта интерфейса
-
-`ui_map_version: 1` дополняет поля clickmap `app`, `window`, `options`,
-`capture_source` следующими полями:
-
-- `states`: имя экрана → визуальная проверка `reference`, `crop`, `threshold`,
-  `timeout_seconds`. Ссылки на кадры разрешаются относительно карты.
-- `start` и `goal`: имена начального и целевого состояния.
-- `actions`: допустимые действия clickmap с уникальными `id`; `on` ограничивает
-  список состояний, где действие можно пробовать. Целевые переходы не задаются.
-
-Готовый пример для TestApp: [test-app-ui-map.json](test-app-ui-map.json).
-Карту и все эталоны можно проверить без запуска приложения:
-
-```powershell
-python dev-scripts/game-test.py validate --map dev-docs/testing/test-app-ui-map.json
-```
-
-Автономный режим распознаёт заданные визуальные состояния, пробует допустимые
-действия, записывает обнаруженные переходы. Затем запускает маршрут из исходного
-состояния в новом процессе и проверяет каждый шаг. На неизвестном экране
-ожидает до тайм-аута и сохраняет кадр; неоднозначное распознавание завершает
-проверку с ошибкой. Повтор одного действия в одном состоянии ограничен двумя
-попытками. Бюджеты времени и числа действий обязательны и конечны.
-
-Это режим `explore` для подготовленной карты. Новый режим `discover` ниже
-строит карту текстовых меню самостоятельно. Дерево Android, языковая модель
-и распознавание произвольных иконок пока не подключены.
-
-```powershell
-python dev-scripts/game-test.py explore --map dev-docs/testing/test-app-ui-map.json `
-    --app tests/TestApp.app --exe artifacts/gof3d-widescreen-20261210/candidate.exe `
-    --out artifacts/explore-testapp-01 --timeout 45 --max-actions 10 --background
-```
-
-## Построить карту без ручной подготовки
-
-На Windows используется локальный Windows.Media.Ocr; на проверенном ПК
-доступны `en-US` и `ru`. Кадры остаются на компьютере, облачных ключей нет.
-`windows-ocr.ps1` требует установленный OCR-язык; отсутствие модели даёт
-ошибку окружения. Вызывать скрипт можно напрямую либо через game-test:
-
-```powershell
-python dev-scripts/game-test.py discover `
-    --app "D:/FROM_PC/IOS/Galaxy_On_Fire_3D_1.1.5.ipa" `
-    --exe artifacts/gof3d-widescreen-20261210/candidate.exe `
-    --out artifacts/gof-discovery-new `
-    --option=--device-family=iphone-3gs --option=--preferred-languages=en `
-    --option=--patch-policy=gof3d-true-widescreen=enabled `
-    --max-states 7 --max-actions 24 --timeout 240 --background
-```
-
-Это параметры запуска и бюджеты; карта и координаты не передаются. Отдельный
-IPA нужен локально. Предыдущие игровые карты, кадры QA и состояния не читаются
-исследователем. `--sandbox` позволяет использовать тестовую копию начальных
-данных; без него каждый процесс начинает с пустого sandbox.
-
-Исследователь получает размер собственного окна, подбирает поворот кадра,
-распознаёт строки и вычисляет точки из найденных прямоугольников текста.
-Несколько наблюдений выделяют устойчивые подписи на анимированном фоне.
-Загрузочные надписи ожидаются; неизвестный экран без устойчивого текста
-заканчивается тайм-аутом. Короткие текстовые элементы являются кандидатами,
-пока нажатие не привело к наблюдаемому переходу. Общие команды продолжения
-имеют приоритет; действия покупки, удаления и выхода, известные внешние
-ссылки исключаются. Это эвристика текста, не общий фильтр всех возможных
-системных и сетевых действий.
-
-Найденные состояния и попытки сохраняются в `graph.json` и
-`interface-map.json`; `interface-map.html` показывает кадры с областями.
-Зелёный цвет означает переход, повторённый в контрольном маршруте,
-жёлтый — кандидата, серый — отсутствие наблюдаемого эффекта.
-При исчерпании ветки возможен перезапуск из исходных данных и возврат
-по уже найденному пути. После исследования выбранный путь целиком
-проверяется отдельным процессом. Зелёными становятся только его переходы.
-
-`route.json` совместим с прежним Python-раннером. Его проверки используют
-автоматически найденные `ocr_anchors`: подпись и положение. Пробелы OCR
-нормализуются, для длинных подписей допустима ограниченная похожесть;
-короткие подписи сопоставляются точно. Контрольная сумма изображения остаётся
-свидетельством, но анимированный фон не обязан побитно совпадать.
-`capture_rotation` хранит поворот renderer→host. Смена размеров окна
-останавливает ввод. Обычный pixel-checkpoint продолжает работать как прежде.
-
-Можно задать `--goal-text "Options"` как проверяемую текстовую цель.
-При остановке по бюджету `completion_reason` показывает причину,
-`coverage_complete` остаётся false. Статус passed означает успешный повтор
-выбранного пути, а не полное покрытие интерфейса или работоспособность игры.
-Иконки без подписей, нелатинские/стилизованные шрифты, динамический бой
-и повороты во время сценария требуют отдельных адаптеров/проверок.
-
-## Запись через панель
-
-```powershell
-python dev-scripts/game-test.py record --map dev-docs/testing/test-app-ui-map.json `
-    --app tests/TestApp.app --exe artifacts/gof3d-widescreen-20261210/candidate.exe `
-    --out artifacts/record-testapp-01 --timeout 180
-```
-
-Нажимайте на кадр в панели. Сохраняются события down/move/up, экранные
-координаты и длительности. Панель также содержит A/B/X/Y/Start и направления
-левого стика виртуального SDL-геймпада. Перед «Контрольной точкой» отпустите
-все кнопки. На целевом экране нажмите «Завершить». После этого маршрут
-автоматически проверяется с чистого состояния. Закрытие окна отменяет запись.
-
-Запись охватывает только ввод через эту панель. Прямые клики в окне эмулятора,
-физический геймпад, клавиши и касания на телефоне автоматически не перехватываются.
-Текущая панель использует один указатель; формат JSONL и повтор поддерживают
-до десяти пальцев и чередование событий с геймпадом. Воздействие виртуального
-геймпада на конкретную игру требует отдельного игрового прогона.
-
-Для автоматической подачи заранее известных событий есть `record --events file.jsonl`:
-
-```json
 {"at_ms":0,"channel":"pointer","data":{"phase":"down","x":150,"y":340}}
 {"at_ms":150,"channel":"pointer","data":{"phase":"up","x":150,"y":340}}
 {"checkpoint":true}
 ```
 
-Временные отметки отсчитываются заново после контрольной точки. Группа событий
-ограничена 10000 событиями/300 секундами и должна отпускать все пальцы, кнопки
-и центрировать стик. Пример gamepad data: `{"action":"button","button":0,"pressed":true}`
-или `{"action":"left_stick","x":32767,"y":0}`. Геймпад использует SDL button indices.
+Groups must release fingers/buttons and center sticks. Finger IDs are 0..9;
+events are bounded to 10000 and 300 seconds. A backend without multitouch or
+gamepad support must reject the corresponding input, not pretend it worked.
+Legacy SDL button data uses action/button/pressed or action=left_stick/x/y.
 
-## Повтор и отчёт
+## OCR discovery and evidence
 
-```powershell
-python dev-scripts/game-test.py replay --map dev-docs/testing/test-app-ui-map.json `
-    --route artifacts/record-testapp-01/route.json --app tests/TestApp.app `
-    --exe artifacts/gof3d-widescreen-20261210/candidate.exe `
-    --out artifacts/replay-testapp-01 --timeout 45 --background
-```
+Windows OCR uses local language models, not cloud credentials. It derives text
+boxes, samples stability across frames and tries bounded candidate controls.
+Known purchase/delete/exit/external-link labels are filtered heuristically;
+this is not a universal safety classifier. Do not run against sensitive apps.
+Missing OCR models are environment blockers. Icon-only UI and dynamic combat
+need a different driver/oracle. Rotation detection does not prove input geometry.
 
-Для ожидаемого исходного сохранения передайте `--sandbox` с тестовой копией.
-Она копируется отдельно для записи/исследования и контрольного повтора.
-Источник не используется как рабочая папка. Геометрия ввода проверяется
-перед действием; автоматического растяжения координат нет.
+Results include route.json, references, events.jsonl where relevant, graph/map,
+JSON/HTML/JUnit, screenshots and logs. passed means the selected verified route,
+not complete UI coverage. coverage_complete remains false for bounded discovery.
+Exit codes: passed=0, needs_review=2, timeout=3, crashed=4, exited_early=5,
+error=6, cancelled=130. A marker consumed by native code is not an input ACK.
 
-В каталоге результата остаются `route.json`, копии эталонов, `events.jsonl`
-для записи, `report.json`, `report.html`, `junit.xml`, кадры и логи процессов.
-Маршрут и карта имеют контрольные суммы. `report.json` показывает фазу,
-текущий шаг и последний подтверждённый шаг контрольного повтора.
-В режиме исследования `graph` содержит карту фактически обнаруженных переходов.
-Маршрут остаётся кандидатом, пока независимый повтор не прошёл все проверки.
-
-Статусы/exit codes: passed/0, needs_review/2, timeout/3, crashed/4,
-exited_early/5, error/6, cancelled/130. Ошибка окружения не становится ошибкой
-совместимости игры автоматически. Чтение и обновление JSON выполняются атомарно.
-Новый `--out` защищает предыдущие результаты от перезаписи.
-
-После `--background` команда возвращает PID; дочерний процесс сам завершает
-проверку и сохраняет результат. Пока идёт прогон, нужна активная графическая
-Windows-сессия. Блокировка/выход из Windows или выключение ПК могут прервать
-визуальную проверку. Для Rust/ARM API-тестов используются отдельные headless
-раннеры; консольный запуск сам по себе не делает GPU-проверку headless.
-
-Эталоны требуют положительных и отрицательных примеров: анимация сама по себе
-не доказывает реакцию на кнопку. Удаление диагностического input-файла пока
-подтверждает потребление, но не принятие команды; отдельного ACK в runtime нет.
-Для Android остаются адаптер ввода/кадров, устройство и аппаратная приёмка.
+Offline checks use a synthetic application. A real Windows TestApp test checks
+only the described menu transition. Neither result accepts Android GPU, latency,
+audio or physical controllers. Those require a separate device test.

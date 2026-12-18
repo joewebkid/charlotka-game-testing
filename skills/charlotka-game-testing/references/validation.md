@@ -1,53 +1,41 @@
-# Проверка пакета 18 декабря 2026 года
+# Validation and release scope
 
-Проверялись инструменты, переносимость и подключение к существующей Windows
-сборке SuperDuper. Коммерческие игры и телефон в рамках публикации скилла не
-тестировались. Реальные игровые материалы в публичный пакет не включены.
+## Version 0.1 baseline (18 December 2026)
 
-## Локальный результат
+The first package passed 10 portable tests (one Windows symlink skip), 53
+harness tests with an explicit project checkout, five performance-parser tests,
+24 infrastructure checks including a real Windows TestApp route, phone-guard
+mocks and owned-process cleanup checks. The counters overlap and must not be
+summed. Relocated ZIP and GitHub clone integrity checks passed; Windows/Linux
+CI run 50306840811 passed. This did not approve any commercial game or phone.
 
-| Набор | Результат | Граница |
-|---|---|---|
-| Новые переносимые helpers | 10 тестов, 1 skip | Symlink-тест недоступен без права создания ссылок Windows |
-| Извлечённые harness-тесты | 53 теста, все прошли | Включена source-sync проверка указанного checkout |
-| Performance parser | 5 тестов прошли | Синтетические метрики, не измерение FPS устройства |
-| Общий infrastructure runner | 24 проверки прошли | Включая настоящий Windows TestApp, запись/исследование/повтор |
-| Phone wrapper | Mock-проверки прошли | Никакого подключения к телефону |
-| Owned process wrapper | Проверки прошли | Свои дочерние процессы, независимое завершение и слив stdout/stderr |
-| Skill creator validator | Passed | Формат/имя/frontmatter, не игровая приёмка |
+## Version 0.2 acceptance
 
-Счётчики **перекрываются**: общий runner повторно вызывает часть unit-тестов.
-Их нельзя складывать в число независимых проверок.
+Automatic setup must be tested with a new managed home and no existing venv.
+Pinned runtime preparation must verify actual downloaded archives. Neutral
+adapter tests require both a successful route and a negative visual control,
+separate matrix sandboxes, missing-capability/geometry/input-release failures,
+and cleanup tests. Installation/update must preserve an existing skill backup.
 
-Проверены запись панели, синтетическое исследование, десять повторов frozen
-маршрута, независимый повтор, отрицательный контроль, отдельный фоновый процесс.
-На реальном TestApp проверен переход меню → CALayer tests. Это не проверка
-всех эффектов CALayer и не результат запуска произвольной игры.
+Local Windows acceptance passed with a new managed home: uv/Python/Pillow were
+downloaded automatically, all offline suites passed, and the complete skill
+was installed into an isolated Codex directory. A subsequent update preserved
+the previous skill backup. Official platform-tools also downloaded/verified
+without contacting a device. Native bridge capture/input verified START → DONE
+in the bundled original ARM UIProbe application.
 
-Сборщик evidence дополнительно проверен на существующем локальном игровом
-пакете: изображения, JSON и readback связаны хэшами; exe только хэшируется,
-не копируется. Полученный bundle остался локальным, PRIVATE_UNREVIEWED.
+Eleven neutral-adapter tests passed, including a positive/negative visual oracle,
+two-target matrix, independent prepared-map exploration/replay, capability and
+geometry refusals, held-event rejection, isolated staging, and installer
+idempotence/backup/unrelated-destination checks. These are tooling results.
 
-## Как повторить
+Pinned Windows touchHLE 0.3.0 and Reborn 1.5.8 archives downloaded and their
+executables answered --help. This does not constitute a game test. The external
+Windows adapter was blocked by foreground restrictions in the current desktop
+session; explicit owned-window offscreen capture returned black for this GL
+driver and was not promoted to verified. Preserve this limitation rather than
+claiming a successful visual fork comparison.
 
-`python scripts/testing.py selftest --out NEW_DIR` работает после установки
-всего каталога скилла. Без checkout source-sync тест отмечается skip.
-В CI GUI-тест явно отключён (`CHARLOTKA_SKIP_GUI_TESTS=1`); в локальной Windows
-проверке панель реально открывалась и проверялась без системного курсора.
-Фактические результаты GitHub Actions доступны в Actions репозитория.
-
-`--project-root PROJECT selftest --desktop-exe EXE --out NEW_DIR` добавляет
-source-sync и настоящий TestApp из PROJECT/tests/TestApp.app. Ресурсы нужны
-в checkout; этот тест не компилирует ядро и не обращается к ADB.
-
-Исходная проверенная Windows-сборка:
-560a9a7a8dfecd62752e673b3f6265322db0afcf597d3bf9d0050bfce99d44bc.
-Это исторический идентификатор теста пакета, не обещание совместимости будущих
-версий runtime. После обновления запускайте selftest и проверяйте контракт.
-
-## Не заявлено
-
-Автопрохождение любой игры, распознавание произвольных иконок, глобальная
-запись физического геймпада/всех касаний Android, надёжный ACK каждого события,
-headless графическая приёмка, готовый SDK/LLVM, переносимость API тестов без
-checkout ядра, измеренное качество звука и автоматическая публикация отчётов.
+macOS/Linux desktop input, Android
+physical acceptance, arbitrary native SDK installation and game completion are
+outside the base setup claim. CI explicitly skips GUI-only panel tests.

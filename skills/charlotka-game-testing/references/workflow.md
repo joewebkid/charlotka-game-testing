@@ -1,125 +1,97 @@
-# Режимы и границы проверки
+# Workflow and command reference
 
-## Окружение
+[Русский перевод](workflow.ru.md). Run commands inside the installed skill.
+On Windows use `run.ps1`; on Linux/macOS use `run.sh`. Setup is automatic and
+does not require a preinstalled Python. Managed tools live under EMUTEST_HOME
+or the platform's user-data directory.
 
-Запускайте команды из каталога скилла, либо используйте абсолютный путь к
-скрипту. `--project-root` у главного launcher идёт **перед** названием команды.
-Внешний checkout должен содержать ресурсы и совместимый диагностический exe.
-Проверка исходного файла в doctor не доказывает, что именно этот код собран.
-Записывайте SHA-256 реально запущенного exe/APK/IPA и хэши включённых патчей.
+## Neutral runs and matrices
 
-`python scripts/testing.py selftest --out NEW_DIR` проверяет инструменты
-на синтетической игре. Ни телефона, ни IPA, ни сборки ядра не запускает.
-`selftest --desktop-exe EXE` дополнительно требует `--project-root PROJECT`
-и существующий `PROJECT/tests/TestApp.app`; TestApp не входит в пакет.
-
-## Выбор сценария
-
-| Задача | Инструмент | Что подтверждается |
-|---|---|---|
-| Есть frozen-маршрут | `clickmap --map ROUTE --app IPA --exe EXE --out NEW_DIR` | Только шаги с проверенными checkpoints |
-| Показать прохождение | `record --map UI_MAP ...` | События панели, затем независимый повтор |
-| Найти путь по готовой карте | `explore --map UI_MAP ...` | Выбранный путь; не всё покрытие |
-| Найти текстовые пункты Windows-меню | `discover --max-states N --max-actions N ...` | Найденные/повторённые OCR-переходы |
-| Поворот/тач/белый текст | Парный guest/host capture | Какой этап рисования расходится |
-| FPS/хрипы | Release и конкретный телефон | Замеры сцены плюс отдельное прослушивание |
-
-CLI каждого инструмента доступен через `python scripts/testing.py COMMAND --help`.
-`record`/`explore`/`replay` имеют `--timeout`, `--max-actions`, `--sandbox`,
-`--background` (для панели интерактивная запись остаётся в foreground).
-`clickmap` — старый формат маршрутного файла; `UI_MAP` — карта состояний.
-Не смешивайте их: `validate` проверяет UI_MAP, `clickmap --validate` маршрут.
-
-Подробности JSON/events/OCR: [руководство](../scripts/harness/dev-docs/testing/README.md).
-Искусственное приложение `scripts/harness/dev-scripts/tests/fixtures/offline_game.py`
-создаёт собственные эталоны и события. Только два опубликованных TestApp-кадра
-включены как дополнительные примеры; скриншотов коммерческих игр в пакете нет.
-
-## Проверки ядра
+`profiles`, `prepare touchhle`, `prepare reborn`, `prepare-adb` install only
+the selected dependency/runtime. Downloads are version-pinned and verified.
+Do not replace a stock runtime with a modified build under the same label.
 
 ```
-python scripts/core-gates.py --project-root PROJECT --target-dir CACHE --out NEW_DIR --gate lib --gate arm32 --gate testapp --gate arm64
+run.ps1 register --profile charlotka --exe EXE --root CHECKOUT --out target.json
+run.ps1 run --target target.json --scenario scenario.json --app APP --out NEW_DIR
+run.ps1 matrix --profile touchhle --profile reborn --scenario scenario.json --app APP --out NEW_DIR
 ```
 
-По умолчанию это **план команд**, ничего не компилируется. Добавьте `--execute`
-после проверки toolchain/ресурсов. Windows требует настроенного MSVC, clang,
-Boost/SDL-зависимостей; гостевые тесты — проекта LLVM/common SDK. Android check
-требует cargo-ndk, NDK и Rust target. Версию Rust берите из проекта/окружения;
-`--toolchain` задаёт её явно, `--features` по умолчанию `arm-interpreter`.
-На Linux при необходимости выставьте `RUSTFLAGS=-C link-arg=-latomic`.
-У Android-gate исключаются Windows-only ARM_INTERPRETER_INCLUDE/CC, чтобы
-заголовки MSVC случайно не попали в Android-сборку. Посторонние процессы не закрываются.
-Исполнитель пишет команды/статусы/логи и прекращает серию при первой ошибке.
-Отмена тяжёлой сборки не означает её безопасное завершение: проверьте процессы
-используемого toolchain, прежде чем начинать следующую.
+`register --profile custom --adapter json-driver` can register another family;
+configure its explicit driver argv/allowDriver fields before use. Android target
+JSON requires adapter=android-adb, serial, package, root and a launch argv list
+for `adb shell am start`. It does not guess game-library IDs or import URIs.
 
-API/ABI-тесты и движок остаются в подключаемом checkout. Иначе копия тестов
-в отдельном скилле быстро перестала бы соответствовать проверяемому ядру.
-Этот репозиторий не заменяет исходники тестов или SDK под свои версии.
-
-## Телефон
-
-Не подключайтесь по старым IP из отчётов. `adb devices -l`, затем явный serial.
-Не использовать чужой занятый экран, не очищать app data и не удалять пакет.
-Guard `scripts/harness/dev-scripts/with-phone-game-test.ps1` принимает
-`-Serial`, `-AdbExe`, `-Package org.superduper.debug`, `-Test { ... }`.
-Он требует unlocked/awake/home, в `finally` останавливает выбранный пакет.
-Внутри `-Test` перед каждым кадром вызовите `Assert-PhoneGameForeground`.
-Это PowerShell-обёртка сценария, не автоматическая установка APK.
+A scenario version 2 has `scenarioVersion:2`, `window:{width,height}`,
+optional `options`/`startupSeconds`, and `steps`. Each step has a unique `id` and
+`action`: wait, capture, tap (`at`), hold (`at`,seconds), swipe (`from`,`to`,seconds),
+key, or events. Events use atMs/channel/data and must release held inputs.
+A checkpoint uses a local `reference` image, optional crop/threshold and
+timeoutSeconds. Dimensions must match; automatic coordinate stretching is
+rejected. Uniform references require explicit allowUniform=true.
 
 ```
-& scripts/harness/dev-scripts/with-phone-game-test.ps1 -Serial SERIAL -AdbExe ADB -Package org.superduper.debug -Test {
-    # Здесь разрешённый запуск конкретной игры.
-    Assert-PhoneGameForeground
-    # Снимок выбранного экрана и ограниченный журнал.
+{
+  "scenarioVersion": 2,
+  "window": {"width":320,"height":480},
+  "steps": [{"id":"open-menu","action":"tap","at":[150,340],
+    "checkpoint":{"reference":"menu.png","threshold":5,"timeoutSeconds":15}}]
 }
 ```
 
-Mock-проверка guard не обращается к устройству:
-`powershell -NoProfile -File scripts/harness/dev-scripts/tests/test-with-phone-game-test.ps1`.
-APK installation, backup/restore и действия с библиотекой не делаются скиллом
-автоматически. Измеряйте в отдельном оптимизированном тестовом пакете, когда
-проект его поддерживает. Не принимайте debug FPS за release FPS.
+Every run contains report.json, report.html, junit.xml, screenshots, runtime
+identity and logs. A missing oracle cannot become verified. Unavailable capture,
+wrong geometry or unsupported input becomes blocked. Matrix JSON links each
+independent run and does not infer a normalized performance comparison.
 
-## Отчёт и передача
+## Recording, exploration and discovery
 
-Сохраняйте статусы `not_run`, `blocked`, `observed`, `verified`, `failed`
-раздельно. Инфраструктурная ошибка не понижает совместимость игры автоматически.
-Для игры перечислите меню, уровень/сцену, действия, save/restart, звук,
-картинку, FPS и устройство. Не ставьте автоматическую оценку всему приложению.
+These tools remain available through the managed Python launcher:
+`python scripts/testing.py COMMAND ...`. The setup report contains the managed
+Python path; agents should use it rather than the system interpreter.
 
-`scripts/evidence.py --root RESULTS --out NEW_BUNDLE --file report.json
---file scene.png --file stderr.log --build EXE --app IPA --note "проверенная сцена"`
-копирует **только явно выбранные файлы** и связывает их хэшами. EXE/IPA
-не копируются, только хэшируются. Manifest не заменяет прочитанный лог и
-проверку кадра. Логи могут содержать персональные данные: пакет private до
-ручной проверки, публикация в GitHub/Telegram не выполняется.
+```
+testing.py record --target target.json --map ui-map.json --app APP --out NEW_DIR
+testing.py explore --target target.json --map ui-map.json --app APP --out NEW_DIR
+testing.py discover --target target.json --app APP --out NEW_DIR --timeout 120 --max-states 5
+```
 
-Performance A/B: `testing.py performance --help`. Требуются совпадающие
-условия из metadata и один epoch, статистика p50/p95/p99 не равна guest FPS.
-`testing.py compare-logs OLD NEW --out NEW_DIR` сравнивает диагностические
-группы, но не устанавливает причину регрессии.
+`ui_map_version:1` is a map of named visual states/start/goal and permitted
+actions. The original [detailed guide](../scripts/harness/dev-docs/testing/README.md)
+and [clickmap protocol](../scripts/harness/dev-docs/clickmaps/protocol.md) describe
+recorded JSONL, reference crops, OCR anchors and frozen-route checks.
 
-Legacy `clickmap.ps1` использует реальный desktop input с foreground-check.
-Предпочитайте Python `run-clickmap.py`, который не перемещает системный курсор.
-GOF1 `capture-gof1-pair.py` оставлен как точный специализированный инструмент
-под GOF 3D 1.1.5, **не** универсальный сборщик любой игры. Его нельзя запускать
-на чужой игре заменой названия в одном поле.
+Recording captures panel input, not a global physical gamepad stream. A frozen
+route must release all fingers/buttons and center sticks. Explorer routes are
+candidates until an independent replay passes all assertions. OCR discovery
+currently requires Windows OCR and an installed language model; lack of one is
+an environment blocker, not a compatibility failure. Icons and combat need
+separate oracles/strategies. JSON-driver capability support is not invented.
 
-## Коллекция и save states
+## Offline self-test and evidence
 
-`testing.py audit --help` читает локальные IPA/Mach-O, идентифицирует версии,
-архитектуры, cryptid и дубли. Ничего не извлекает и не расшифровывает.
-Аудит не устанавливает runtime-совместимость.
+`python scripts/testing.py selftest --out NEW_DIR` never contacts a phone.
+`--project-root PROJECT selftest --desktop-exe EXE --out NEW_DIR` additionally
+checks a project's TestApp. Core tests remain in that project, not a stale copy.
 
-Windows `testing.py --project-root PROJECT sweep -AppsDir COLLECTION -Exe EXE
--WorkDir NEW_WORK -ArtifactsDir NEW_RESULTS` выполняет старый массовый smoke.
-В упакованной версии WorkDir и ArtifactsDir обязательны и должны быть новыми.
-Не используйте движение картинки как доказательство рабочего управления.
-Оценки whole-game из этого sweep не следуют.
+`python scripts/evidence.py --root RESULTS --out NEW_BUNDLE --file report.json
+--file scene.png --build EXE --app IPA --note "verified scene"` copies only
+explicitly selected files; build/app are hashed, not copied. The manifest links
+images and JSON by filenames/SHA-256. No upload is performed. Inspect logs and
+images for personal data before publication.
 
-`testing.py --project-root PROJECT save-state -Ipa IPA -Exe EXE -Label test`
-использует новый sandbox и OpenAL null sink, проверяет capture/restore/roundtrip.
-`testing.py validate-save RUN_DIR` разбирает уже снятый пакет. Блокер графических
-ресурсов или неготовая поддержка снимка остаются blocked, не обходятся скиллом.
-Это не проверка слышимого звука и не эквивалент обычному игровому сохранению.
+`testing.py audit` audits a local app collection without decrypting/extracting
+apps. `sweep` is a Windows liveness smoke, not gameplay approval; new WorkDir
+and ArtifactsDir are mandatory. `save-state` uses an isolated seed and null
+audio sink; snapshot support blockers are not bypassed. `validate-save` checks
+existing evidence. `performance` and `compare-logs` analyze logs without
+automatically deciding the cause or compatibility rating.
+
+## Native project gates
+
+`core-gates.py --project-root PROJECT --target-dir CACHE --out NEW_DIR --gate lib
+--gate arm32 --gate testapp --gate arm64` produces a command plan by default.
+`--execute` runs it serially with one build job. Toolchains/SDK and source
+requirements come from the selected project. Base automatic setup does not
+install arbitrary native build stacks. Preserve the first failure and do not
+start another heavy build while one remains active.

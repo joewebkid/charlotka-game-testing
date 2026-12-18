@@ -1,0 +1,7 @@
+{
+  "scenarioVersion": 2,
+  "startupSeconds": 2,
+  "window": {"width":320,"height":480},
+  "steps": [{"id":"start-to-done","action":"tap","at":[160,225],"settleSeconds":0.3,
+    "checkpoint":{"reference":"expected-done.png","threshold":5,"timeoutSeconds":8}}]
+}

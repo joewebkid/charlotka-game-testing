@@ -1,16 +1,19 @@
-# v0.1.0
+# v0.2.0 — neutral adapters and managed setup
 
-Первый самостоятельный пакет системы тестирования «Шарлотки».
+- English-first skill, CLI and documentation, with Russian reading translations.
+- Automatic user-local uv/Python/hash-locked dependencies and optional official ADB.
+- Complete installer, package verification, offline self-tests and preserved upgrades.
+- Capability-based diagnostic, Windows external, Android ADB and JSON-driver adapters.
+- Pinned stock touchHLE/Reborn downloads and isolated scenario/fork-matrix reports.
+- Existing recording/exploration/OCR can connect to a neutral target JSON.
+- Stock/bridge, raw/host capture, missing capabilities and performance-comparability boundaries remain explicit.
 
-- Устанавливаемый скилл Codex со всеми собственными скриптами внутри каталога.
-- Запись, исследование, OCR-discovery, frozen replay, JSON/HTML/JUnit.
-- Аудит IPA-коллекции, массовый smoke, изолированный save-state roundtrip.
-- Защищённый телефонный сценарий, парный guest/host capture и evidence manifest.
-- План/запуск lib, ARM32, TestApp и ARM64 gates в указанном checkout.
-- Проверка целостности установленного пакета, source provenance, Windows/Linux CI.
+No game, Apple SDK, iOS image or production APK replacement is installed by base
+setup. Installing arbitrary native source-build toolchains is not promised.
+See references/validation.md for the release's actual acceptance scope.
 
-ZIP содержит готовый каталог скилла. Установите Pillow из requirements.txt.
-Эмулятор, IPA, SDK/LLVM, личные данные и токены не включены.
-
-Локальные tooling-тесты и Windows TestApp прошли; ограничения и пересекающиеся
-счётчики указаны в references/validation.md. Это не полная игровая приёмка.
+Local clean managed installation and offline self-tests passed. Eleven new
+adapter/installer tests passed, including negative controls and frozen replay.
+The original UIProbe passed native bridge input/capture on Windows. Stock
+Windows runtime download/CLI probes passed; interactive visual comparison
+remains limited by the host window/capture environment, not claimed accepted.

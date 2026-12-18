@@ -1,0 +1,23 @@
+{
+  "source": "https://dl.google.com/android/repository/repository2-1.xml",
+  "platforms": {
+    "linux": {
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.4-linux.zip",
+      "checksum": "ea47cb02c83c6194957d618fe62c3d68bccd7f38",
+      "algorithm": "sha1",
+      "size": 9562182
+    },
+    "macosx": {
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.4-darwin.zip",
+      "checksum": "d3a7b6bec229a1f6d4a820ca5b22eefbafdeb08f",
+      "algorithm": "sha1",
+      "size": 16602139
+    },
+    "windows": {
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.4-win.zip",
+      "checksum": "1f41bf0a29e264e62226a9800c7e5b7c0f2b39e8",
+      "algorithm": "sha1",
+      "size": 8186951
+    }
+  }
+}

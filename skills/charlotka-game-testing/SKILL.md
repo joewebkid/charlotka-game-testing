@@ -1,66 +1,81 @@
 ---
 name: charlotka-game-testing
-description: Record, explore and replay game checks for Super Duper or compatible touchHLE diagnostic builds, collect linked screenshots and logs, run core and ARM ABI gates, and report verified scope. Use for emulator/game compatibility testing, not general desktop automation or automatic completion of arbitrary games.
+description: "Install and operate a self-contained emulator testing toolkit: isolated scenarios, recording and replay, capability-based desktop/ADB/JSON adapters, touchHLE fork matrices, linked screenshots/logs and optional native API gates. Use for emulator testing and toolkit setup, not arbitrary game completion or permission bypasses."
 ---
 
-# Шарлотка: тестирование игр
+# Emulator Test Kit
 
-Проведи воспроизводимую проверку и сохрани доказательства, различая сборку,
-инфраструктурный тест, достигнутую игровую сцену и полную игровую приёмку.
-Все инструменты внутри этого каталога; основной вход — `scripts/testing.py`.
+Use English for code, reports and primary documentation. Russian reading
+translations are optional links, not separate command formats.
 
-## Начало
+## Automatic setup comes first
 
-1. Установи границы: игра/версия, ПК или конкретный телефон, исходная сборка,
-   сцена и ожидаемый результат. Уважай отложенные пользователем устройства.
-2. Прочитай правила указанного проекта и его короткий checkpoint. Проверь
-   существующие процессы сборки/теста; не запускай второй тяжёлый build.
-3. Выполни `python scripts/testing.py --project-root PATH doctor`. Команды
-   здесь относительны каталогу скилла. Не угадывай пути SDK, exe или ADB serial.
-4. Выбери режим по [workflow.md](references/workflow.md): готовый маршрут,
-   запись панели, explore подготовленной карты или OCR discover меню.
-   Для форматов читай только нужную часть упакованного
-   [руководства](scripts/harness/dev-docs/testing/README.md) и
-   [протокола](scripts/harness/dev-docs/clickmaps/protocol.md).
+Do not ask the user to install Python, Pillow or ADB manually. Run this skill's
+`setup.ps1` (Windows) or `setup.sh` (Linux/macOS). It downloads pinned uv,
+managed Python and hash-locked dependencies into a dedicated user-local cache,
+verifies the package and runs self-tests. No global installation is needed.
+Use `run.ps1`/`run.sh` afterward so the managed interpreter is always selected.
+`prepare-adb` automatically fetches official platform-tools when required.
 
-## Обязательные различия
+When asked to install the skill with everything included, use the repository's
+complete `install.ps1`/`install.sh`, not just the standard skill-installer's
+file-copy operation. Preserve old installations in the installer's backup.
+Do not describe file copying as completed dependency setup.
 
-- Сырой игровой framebuffer может быть повёрнут и отличаться от конечного
-  изображения. При проблеме поворота/тача сравни обе стороны презентации через
-  `scripts/paired-frame.py`; [контракт](references/runtime-contract.md).
-- Не выбирай координаты по неизвестному повороту. Запиши viewport, размер,
-  ориентацию и точную сцену. Анимация кадра не доказывает реакцию на ввод.
-- Исследователь предлагает маршрут; отдельный повтор из той же начальной
-  копии данных подтверждает переходы. Не переписывай frozen-маршрут молча
-  ради PASS. Повтори все шаги, а не только последний экран.
-- Качество звука нельзя установить по отсутствию ошибок лога. Android FPS,
-  графику и latency не принимай по Windows/Android Emulator. Debug c tracing
-  не подходит для финальных сравнений производительности.
-- `passed` выбранного маршрута не означает прохождение всей игры. Отдельно
-  проверь обычное сохранение после нового процесса; save state — другой тест.
+If setup is blocked by network restrictions, unsupported architecture, missing
+GUI/session, administrator-only components or account authentication, report
+the exact blocked stage. Do not weaken verification or claim completion.
 
-## Безопасность данных и устройств
+## Pick a target and an adapter
 
-Используй только новые out-каталоги и изолированные копии sandbox.
-Оригинальные IPA, личные сейвы, установленные пакеты и чужие dirty-изменения
-не меняй ради теста. Завершай только собственный процесс.
+1. Establish the app/version, target/device, scene, oracle and time budget.
+   Read the selected project's instructions and short checkpoint, if any.
+2. `run.ps1 profiles` lists pinned families. `prepare touchhle` and
+   `prepare reborn` download verified stock runtimes. `register` records an
+   existing local build without changing it. The runtime installer never
+   downloads games or merges fork code.
+3. Use `diagnostic` only for compatible native hooks; use `desktop-window`
+   for stock Windows binaries, `android-adb` for a selected device, or an
+   explicitly authorized `json-driver` for another emulator/platform.
+   Missing capabilities stay blocked. Check [contracts](references/runtime-contract.md).
+4. Choose a frozen scenario, recording, prepared-map exploration or bounded
+   text-menu discovery. See [workflow](references/workflow.md), loading only
+   the mode you need. Preserve old routes when proposing a new candidate.
 
-Телефон требует явного выбора serial и разрешения занять экран. Не тестируй
-на занятом устройстве «в фоне». Применяй упакованный
-`with-phone-game-test.ps1`, включая foreground assertion перед кадром.
-Установка APK/смена пакета — отдельная операция, не следствие запуска скилла.
-Не публикуй отчёты, скриншоты или логи без разрешения; перед публичной
-передачей проверь токены, учётные записи, IP и персональные данные.
+## Evidence and comparisons
 
-## Правки и результат
+Scenario runs and matrices create new isolated output directories. Verify
+every relevant transition, not just the last screen. Animation alone is not
+proof of input. The image used for coordinates must match the declared capture
+space and viewport. Raw framebuffer and host output are different evidence.
 
-При исправлении ядра сначала focused fixtures, затем одна последовательная
-серия полных/ABI/ARM64 проверок по правилам проекта. `scripts/core-gates.py`
-даёт переносимый исполнитель; toolchain берётся из окружения и параметров,
-а не из локальных путей автора. Сохрани имевшиеся предупреждения отдельно.
+Record exact app/build/profile/scenario hashes. Compare forks with the same
+input and route, separate runtime directories and explicit stock/bridge modes.
+Do not compare FPS across debug/release, unknown conditions or mismatched
+capture paths. CI, launch liveness and API tests do not establish playability.
+Audio quality and Android visual/input/performance acceptance need a physical
+device and an appropriately optimized build.
 
-`scripts/evidence.py` создаёт manifest с хэшами явно выбранных логов/JSON/PNG
-и сборки/IPA. Кадры связаны с JSON именем и SHA-256. Никакой автозагрузки нет.
-Сообщи: что подтверждено, точную сборку/версию/сцену/устройство, что исправлено,
-что не проверено и где отчёт. Если следуешь правилам блога проекта, подготовь
-или обнови материал по его процессу; этот скилл сам не публикует статьи.
+Panel recording and OCR are bounded tools, not an autoplayer for arbitrary
+combat. Independently replay discovered/recorded routes from the same seed
+copy. Verify normal save/restart separately from experimental save states.
+
+## Data and device boundaries
+
+Never alter original games, personal saves, production packages, unrelated
+dirty files, global PATH or system security/privacy settings as a test shortcut.
+Stop only owned processes. Device use needs an explicit serial and authority
+to occupy the screen; refuse locked/asleep/busy phones. Do not install/replace
+an APK, grant permissions or import private libraries merely because ADB exists.
+
+Do not publish reports or screenshots without authorization. `evidence.py`
+links selected attachments and hashes locally; bundles are PRIVATE_UNREVIEWED.
+Keep credentials, personal identifiers and game content out of the toolkit repo.
+
+## Finish honestly
+
+Run relevant focused tests, then one serial set of project-required full/ABI
+gates for native changes. The optional `core-gates.py` plans by default and
+uses the chosen checkout; it does not invent an SDK or approve a game.
+Report verified scenes, blocked capabilities, untested areas and evidence
+paths. Source-build or platform-access blockers must remain visible.

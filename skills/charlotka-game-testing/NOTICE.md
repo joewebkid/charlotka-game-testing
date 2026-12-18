@@ -1,20 +1,18 @@
-# Происхождение
+# Attribution and distribution boundaries
 
-Снимок инструментов SuperDuper, производного от touchHLE. Лицензия MPL-2.0
-в LICENSE; исходные notices сохранены. Публичный источник:
-https://github.com/joewebkid/SuperDuper . Конкретные файлы и их исходные
-SHA-256 перечислены в references/source-manifest.json.
+This package includes a snapshot of tools from SuperDuper, derived from touchHLE:
+https://github.com/joewebkid/SuperDuper . MPL-2.0 applies; the full license and
+original notices are preserved. references/source-manifest.json records original
+and packaged hashes, including packaging adaptations. New adapters, installers,
+helpers and documentation use the same license.
 
-Изменения при упаковке: отдельный путь проекта через CHARLOTKA_PROJECT_ROOT,
-переносимые CLI-обёртки, сбор и проверка evidence, изоляция старого sweep,
-настройка exe для save-state, условный запуск source-only/GUI тестов,
-переносимый путь PowerShell в mock-тесте. Новые helpers, скилл и документация
-распространяются на тех же условиях MPL-2.0.
+Version 0.2 adds managed setup, neutral profiles/adapters, stock-fork matrices
+and English-first documentation. No Apple SDK, iOS image, commercial game,
+personal save, private report or credential is distributed. PNG references
+and the bundled UIProbe application are original synthetic test fixtures; its
+source and rebuild command are included, without an SDK. Third-party runtimes/tools are fetched
+from their publishers into a user-local cache and retain their own licenses.
 
-Ни Apple iOS/SDK, ни коммерческие игровые файлы/скриншоты, ни личные логи,
-ни ключи доступа в этот пакет не включены. Два PNG являются кадрами
-собственного синтетического TestApp, не сторонней игры.
-
-Хэши обеспечивают проверку целостности снимка, а не криптографическое
-подтверждение доверия к автору. Перед выполнением кода проверьте репозиторий
-и выбранную ревизию. Скилл не выдаёт себе разрешение на внешние публикации.
+Checksums establish snapshot integrity, not publisher trust. Review the selected
+repository/version before executing it. Installing a skill is not permission to
+publish data, occupy a device, change security settings or replace production apps.

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "charlotka": {
+      "family": "touchhle", "repository": "joewebkid/SuperDuper",
+      "adapter": "diagnostic", "resourcePrefix": "superduper",
+      "executableNames": ["superduper.exe", "superduper"], "downloads": {}
+    },
+    "touchhle": {
+      "family": "touchhle", "repository": "touchHLE/touchHLE", "version": "v0.3.0",
+      "adapter": "desktop-window", "resourcePrefix": "touchHLE",
+      "executableNames": ["touchHLE.exe", "touchHLE"],
+      "downloads": {
+        "windows-x86_64": {"url": "https://github.com/touchHLE/touchHLE/releases/download/v0.3.0/touchHLE_v0.3.0_Windows_x86_x64.zip", "sha256": "a8663197dcd13d8fa4dcac3ff7d105b8cf54f0161e38d5d64b2b8ebd0df5a3d7"},
+        "darwin-x86_64": {"url": "https://github.com/touchHLE/touchHLE/releases/download/v0.3.0/touchHLE_v0.3.0_macOS_x86_x64.zip", "sha256": "24cabca7a0640bef749ec459d650614563c88002b94ea89439978ba2239fa9fc"}
+      }
+    },
+    "reborn": {
+      "family": "touchhle", "repository": "KlugKlugTG/HyperHLE-Reborn", "version": "v1.5.8",
+      "adapter": "desktop-window", "resourcePrefix": "touchHLE",
+      "executableNames": ["HyperHLE.exe", "hyperHLE.exe", "touchHLE.exe", "HyperHLE", "touchHLE"],
+      "downloads": {
+        "windows-x86_64": {"url": "https://github.com/KlugKlugTG/HyperHLE-Reborn/releases/download/v1.5.8/HyperHLE_Windows_x86_64.zip", "sha256": "1190f31a6b76f8ec20d3609614c958e02c12de903870fce84e931606e6bb68a9"},
+        "linux-x86_64": {"url": "https://github.com/KlugKlugTG/HyperHLE-Reborn/releases/download/v1.5.8/HyperHLE_Linux_x86_64.zip", "sha256": "97c869f066d2fc7996dad05b3d67e14fa41fc4d20f35aca7ab847de5376685dc"},
+        "darwin-arm64": {"url": "https://github.com/KlugKlugTG/HyperHLE-Reborn/releases/download/v1.5.8/HyperHLE_macOS_AArch64.zip", "sha256": "cfce4acde675b1c94b3d7d39aab0f7a7f058b99248875c03c1b06bdcc6d20b83"},
+        "darwin-x86_64": {"url": "https://github.com/KlugKlugTG/HyperHLE-Reborn/releases/download/v1.5.8/HyperHLE_macOS_x86_64.zip", "sha256": "0ca2f147787ae331ae08d8b5f1e2be38b691271703a4951aded4c51f05e5b8a3"}
+      }
+    }
+  }
+}

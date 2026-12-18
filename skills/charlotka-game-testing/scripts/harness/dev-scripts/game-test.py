@@ -119,6 +119,14 @@ class StateMap:
         return route
 
 
+def make_desktop(args, mapping, directory, deadline):
+    if getattr(args, 'target', None):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from bridge import make_legacy
+        return make_legacy(args, mapping, directory, deadline, runner)
+    return Desktop(args, mapping, directory, deadline)
+
+
 class Desktop:
     def __init__(self, args, mapping, directory, deadline):
         self.directory, self.process = directory, None
@@ -293,8 +301,8 @@ def record_panel(recorder):
     import tkinter as tk
     from PIL import ImageTk
     window = tk.Tk()
-    window.title('Super Duper — запись сценария')
-    status = tk.StringVar(value='Кликните по кадру. Отпустите кнопки перед контрольной точкой.')
+    window.title('Emulator Test Kit — scenario recording')
+    status = tk.StringVar(value='Click the frame. Release held controls before creating a checkpoint.')
     width, height = (recorder.mapping.data['window'][k] for k in ('width', 'height'))
     canvas = tk.Canvas(window, width=width, height=height, highlightthickness=0)
     canvas.pack()
@@ -331,12 +339,12 @@ def record_panel(recorder):
     canvas.bind('<ButtonRelease-1>', lambda e: guarded(lambda: pointer('up', e)) if held else None)
     def mark():
         recorder.mark()
-        status.set('Подтверждён экран: ' + recorder.report['last_state'])
+        status.set('Verified screen: ' + recorder.report['last_state'])
     def finish():
         result.append(recorder.finish())
         window.destroy()
-    tk.Button(window, text='Контрольная точка', command=lambda: guarded(mark)).pack(side='left')
-    tk.Button(window, text='Завершить', command=lambda: guarded(finish)).pack(side='right')
+    tk.Button(window, text='Checkpoint', command=lambda: guarded(mark)).pack(side='left')
+    tk.Button(window, text='Finish', command=lambda: guarded(finish)).pack(side='right')
     controls = tk.Frame(window)
     controls.pack()
     def gamepad(data):
@@ -391,7 +399,7 @@ def execute(args):
             module = importlib.util.module_from_spec(fixture_spec)
             fixture_spec.loader.exec_module(module)
             return module.App(args, mapping, folder, deadline)
-        return Desktop(args, mapping, folder, deadline)
+        return make_desktop(args, mapping, folder, deadline)
     try:
         mapping = StateMap(args.map)
         report['source_map_sha256'] = runner.sha256(args.map)
@@ -474,6 +482,7 @@ def main():
     parser.add_argument('--events', type=Path, help='JSONL recording source for automation; otherwise opens the recording panel')
     parser.add_argument('--app', type=Path)
     parser.add_argument('--exe', type=Path)
+    parser.add_argument('--target', type=Path, help='neutral adapter target JSON instead of a Charlotka exe')
     parser.add_argument('--sandbox', type=Path)
     parser.add_argument('--timeout', type=runner.positive_seconds, default=90)
     parser.add_argument('--step-timeout', type=runner.positive_seconds, default=10)
@@ -483,7 +492,7 @@ def main():
     parser.add_argument('--fixture-fault', choices=['blocked', 'crash', 'unknown', 'verification'], help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
-        for key in ('map', 'out', 'route', 'events', 'app', 'exe', 'sandbox'):
+        for key in ('map', 'out', 'route', 'events', 'app', 'exe', 'sandbox', 'target'):
             if getattr(args, key) is not None:
                 setattr(args, key, getattr(args, key).resolve())
         if args.mode == 'validate':
@@ -496,8 +505,10 @@ def main():
             raise ValueError('--sandbox must be a test copy outside --out')
         if not 1 <= args.max_actions <= 1000:
             raise ValueError('--max-actions must be in 1..1000')
-        if not args.fixture and (os.name != 'nt' or not args.app or not args.exe):
+        if not args.fixture and not args.target and (os.name != 'nt' or not args.app or not args.exe):
             raise ValueError('desktop mode requires Windows, --app and --exe')
+        if args.target and not args.app:
+            raise ValueError('--target also requires the local application')
         if args.background:
             if args.mode == 'record' and not args.events:
                 raise ValueError('interactive recording must run in the foreground')
