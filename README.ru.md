@@ -5,6 +5,17 @@
 [English documentation](README.md) — основная версия. Скилл, код, интерфейс
 и отчёты на английском; здесь перевод пользовательских инструкций.
 
+## Единый установщик
+
+[Выберите один способ установки](https://github.com/joewebkid/codex-skills/blob/main/README.ru.md). Git, Codex CLI, Node.js 22.16+.
+
+```sh
+npx github:joewebkid/codex-skills install charlotka-game-testing --ru
+npx github:joewebkid/codex-skills setup charlotka-game-testing --ru
+```
+
+Запустите `setup charlotka-game-testing` для подготовки инструментов на Python. Эмулятор и игру предоставляете вы.
+
 ## Установка одной просьбой
 
 Напишите агенту Codex:

@@ -408,6 +408,13 @@ class JsonDriver(Adapter):
         self.call('gamepad',data=data)
 
     def close(self):
+        # Windows venv launchers can leave a child holding the log if killed first.
+        if self.process is not None and self.process.poll() is None:
+            try:
+                self.process.stdin.close()
+                self.process.wait(timeout=3)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
         super().close()
         if getattr(self,'reader_thread',None):
             self.reader_thread.join(timeout=3)
