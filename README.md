@@ -8,6 +8,17 @@ the original touchHLE, a pinned HyperHLE-Reborn release, local Charlotka builds,
 and other emulators through an explicit JSON driver. It does not merge forks,
 modify game binaries, or equate a successful launch with full compatibility.
 
+## Shared installer
+
+[Choose one installation method](https://github.com/joewebkid/codex-skills). Git, Codex CLI, Node.js 22.16+.
+
+```sh
+npx github:joewebkid/codex-skills install charlotka-game-testing --en
+npx github:joewebkid/codex-skills setup charlotka-game-testing --en
+```
+
+Run `setup charlotka-game-testing` for the Python toolkit. Supply your emulator and game separately.
+
 ## Install everything with one request
 
 Ask your Codex agent:

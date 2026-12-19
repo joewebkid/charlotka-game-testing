@@ -218,8 +218,8 @@
       "source": "dev-docs/clickmaps/protocol.md",
       "packaged": "scripts/harness/dev-docs/clickmaps/protocol.md",
       "sourceSha256": "2cb6cacadf6251dc082099f3446e67ea1166f66d4a4446b5bed6bb14549c7fba",
-      "packagedSha256": "2cb6cacadf6251dc082099f3446e67ea1166f66d4a4446b5bed6bb14549c7fba",
-      "adaptedForPackaging": false
+      "packagedSha256": "0836c27b57c263df24cc1a93806b0799c23112843b62be5181de66194973b810",
+      "adaptedForPackaging": true
     },
     {
       "source": "dev-docs/clickmaps/test-app-calayer.json",

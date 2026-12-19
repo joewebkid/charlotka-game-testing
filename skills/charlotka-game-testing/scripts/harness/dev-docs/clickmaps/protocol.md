@@ -71,7 +71,7 @@ python dev-scripts/run-clickmap.py --map dev-docs/clickmaps/test-app-calayer.jso
     --out artifacts/test-app-replay-01 --timeout 35 --background
 ```
 
-The example uses the GUI fixture from [tests/README.md](../../tests/README.md).
+The example uses a GUI fixture. See the [packaged test guide](../testing/README.md).
 The worker continues after the command returns. It needs a logged-in Windows
 graphical session and opens an emulator window. It sends input through the
 built-in diagnostic channel and captures frames from the renderer. Leave
