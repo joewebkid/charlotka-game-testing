@@ -32,7 +32,11 @@ def main():
         subprocess.run([sys.executable, str(check)], check=True)
         dependencies = SKILL / 'requirements.lock'
         seal = sha(SKILL / 'references/package-manifest.json')
-        if previous.get('requirementsSha256') != sha(dependencies) or importlib.util.find_spec('PIL') is None:
+        import platform
+        needs_encoder = not (os.name == 'nt' and platform.machine().lower() == 'arm64')
+        if (previous.get('requirementsSha256') != sha(dependencies)
+                or importlib.util.find_spec('PIL') is None
+                or (needs_encoder and importlib.util.find_spec('imageio_ffmpeg') is None)):
             subprocess.run([str(a.uv), 'pip', 'install', '--python', sys.executable,
                             '--require-hashes', '--no-build', '-r', str(dependencies)], check=True)
         report['requirementsSha256'] = sha(dependencies)

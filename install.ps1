@@ -1,4 +1,4 @@
-param([string]$Version = 'v0.2.0', [string]$Destination, [string]$SourceDirectory)
+param([string]$Version = 'v0.2.1', [string]$Destination, [string]$SourceDirectory)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 if ($Version -notmatch '^v\d+\.\d+\.\d+$') { throw 'Use an explicit release version.' }

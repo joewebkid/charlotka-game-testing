@@ -44,6 +44,10 @@ the exact blocked stage. Do not weaken verification or claim completion.
 
 ## Evidence and comparisons
 
+For requested silent gameplay footage from an owned diagnostic runtime, read
+[live clips](references/footage.md). Use run --video only on a reviewed route;
+never pass a desktop clip off as Android evidence or a performance benchmark.
+
 Scenario runs and matrices create new isolated output directories. Verify
 every relevant transition, not just the last screen. Animation alone is not
 proof of input. The image used for coordinates must match the declared capture

@@ -1,4 +1,12 @@
-# v0.2.0 — neutral adapters and managed setup
+# v0.2.1 — silent gameplay capture
+
+Use run --video with a diagnostic target and a scenario with clipStart and
+clipSeconds. The recorder writes a silent MP4, wall-clock sampling data, input
+timings and a SHA-256 receipt. Captures always require review. No automatic
+device control or compatibility ratings. The managed installer now fetches a
+pinned FFmpeg wheel on supported hosts (not Windows ARM64).
+
+## v0.2.0 — neutral adapters and managed setup
 
 - English-first skill, CLI and documentation, with Russian reading translations.
 - Automatic user-local uv/Python/hash-locked dependencies and optional official ADB.

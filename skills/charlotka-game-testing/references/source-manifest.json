@@ -197,7 +197,7 @@
       "source": "dev-scripts/tests/test-harness-process.ps1",
       "packaged": "scripts/harness/dev-scripts/tests/test-harness-process.ps1",
       "sourceSha256": "9345800e474dd42792231786b2316ba49850b7b42439d8d460db3a050ba4d399",
-      "packagedSha256": "12ba3fa8108c92ce1ecb7c736f8e2ebd54751637ce8afb46a62aa5e0cb274fca",
+      "packagedSha256": "9f5519cbb016df54313bdf343ebd7d5bc97242057c8101d0feac1b8a66cf204d",
       "adaptedForPackaging": true
     },
     {

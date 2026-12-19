@@ -3,7 +3,7 @@ set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 skill="$root/skills/charlotka-game-testing"
 if [ ! -f "$skill/SKILL.md" ]; then
-    version=0.2.0
+    version=0.2.1
     stage=$(mktemp -d "${TMPDIR:-/tmp}/charlotka-install.XXXXXX")
     base="https://github.com/joewebkid/charlotka-game-testing/releases/download/v$version/charlotka-game-testing-$version.tar.gz"
     curl --fail --location --proto '=https' --tlsv1.2 "$base" -o "$stage/skill.tar.gz"

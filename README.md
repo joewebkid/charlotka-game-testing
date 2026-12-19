@@ -40,6 +40,9 @@ described as installing its Python environment.
 
 ## Use it
 
+For silent live gameplay clips with synchronized input and SHA-256 receipts,
+see [Recording footage](skills/charlotka-game-testing/references/footage.md).
+
 After installation ask: **Use $charlotka-game-testing to test this emulator.**
 Choose a game you own, a target, a scene and a bounded test budget. The agent
 prepares required managed tools automatically. It never downloads game IPAs.

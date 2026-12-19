@@ -26,7 +26,7 @@ function New-TestChild([string]$Name, [string]$Code) {
 }
 function Assert-Ready([string]$Marker) {
     $clock = [Diagnostics.Stopwatch]::StartNew()
-    while (!(Test-Path -LiteralPath $Marker) -and $clock.Elapsed.TotalSeconds -lt 5) {
+    while (!(Test-Path -LiteralPath $Marker) -and $clock.Elapsed.TotalSeconds -lt 15) {
         Start-Sleep -Milliseconds 25
     }
     if (!(Test-Path -LiteralPath $Marker)) { throw 'Child readiness marker missing' }

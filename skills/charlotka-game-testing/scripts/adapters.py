@@ -170,7 +170,7 @@ class Diagnostic(Adapter):
             self.check()
             if time.monotonic() > end:
                 raise Blocked('Frame capture hook is unavailable')
-            time.sleep(.03)
+            time.sleep(.003)
         with Image.open(output) as frame:
             frame.load()
             result = frame.convert('RGB')

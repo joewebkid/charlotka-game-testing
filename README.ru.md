@@ -1,5 +1,7 @@
 # Emulator Test Kit — «Шарлотка»
 
+Запись игрового процесса без звука: [сценарии и границы проверки](skills/charlotka-game-testing/references/footage.md).
+
 [English documentation](README.md) — основная версия. Скилл, код, интерфейс
 и отчёты на английском; здесь перевод пользовательских инструкций.
 

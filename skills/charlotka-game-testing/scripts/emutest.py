@@ -123,7 +123,7 @@ def save_reports(out,report):
     ET.ElementTree(suite).write(out/'junit.xml',encoding='utf-8',xml_declaration=True)
 
 
-def run(target,scenario_path,app,out,timeout=120,seed=None):
+def run(target,scenario_path,app,out,timeout=120,seed=None,video=False):
     if not math.isfinite(timeout) or not 0 < timeout <= 1800:
         raise ValueError('Run timeout must be in (0,1800]')
     scenario,size = load_scenario(scenario_path)
@@ -140,11 +140,26 @@ def run(target,scenario_path,app,out,timeout=120,seed=None):
         if kind not in ADAPTERS:
             raise Blocked('Unknown adapter: '+kind)
         backend = ADAPTERS[kind](target,work,app,scenario.get('options',[]),timeout)
+        if video:
+            if kind != 'diagnostic':
+                raise Blocked('Live capture requires an owned diagnostic bridge')
+            from footage import shoot, encoder
+            encoder()
+            duration = scenario.get('clipSeconds')
+            split = scenario.get('clipStart')
+            if type(duration) not in (int,float) or not 1 <= duration <= 90 or type(split) is not int or not 0 <= split < len(scenario['steps']):
+                raise ValueError('Set clipSeconds (1..90) and zero-based clipStart')
+            if any('checkpoint' in step for step in scenario['steps'][split:]):
+                raise ValueError('Put automatic checkpoints before the clip; review footage independently')
         backend.launch()
         report['capabilities'] = backend.capabilities
         report['captureSpace'] = backend.capture_space
         backend.wait(scenario.get('startupSeconds',.5))
         for index,step in enumerate(scenario['steps']):
+            if video and index == split:
+                report['clip'] = shoot(backend,scenario['steps'][split:],size,out,duration)
+                report['steps'].append({'id':'clip','status':'observed','detail':'Video requires manual review'})
+                break
             row = {'id':step['id'],'status':'running'}
             report['steps'].append(row)
             save_reports(out,report)
@@ -175,7 +190,7 @@ def run(target,scenario_path,app,out,timeout=120,seed=None):
                     raise AssertionError('Visual checkpoint failed: '+step['id'])
                 backend.wait(.1)
             save_reports(out,report)
-        report['status'] = 'verified' if all(s['status']=='verified' or scenario['steps'][i]['action']=='wait' for i,s in enumerate(report['steps'])) and any(s['status']=='verified' for s in report['steps']) else 'needs_review'
+        report['status'] = 'verified' if not video and all(s['status']=='verified' or scenario['steps'][i]['action']=='wait' for i,s in enumerate(report['steps'])) and any(s['status']=='verified' for s in report['steps']) else 'needs_review'
     except Blocked as error:
         report.update(status='blocked',detail=str(error))
     except Exited as error:
@@ -237,6 +252,9 @@ def main():
     register.add_argument('--out',type=Path,required=True)
     for name in ('run','matrix'):
         runner=sub.add_parser(name)
+        if name == 'run':
+            runner.add_argument('--video',action='store_true',help='Capture a silent diagnostic clip; no automatic verdict')
+            runner.add_argument('--seed',type=Path,help='Copy an isolated test sandbox, not live saves')
         runner.add_argument('--target',type=Path,action='append',default=[])
         runner.add_argument('--profile',action='append',default=[])
         runner.add_argument('--scenario',type=Path,required=True)
@@ -265,7 +283,7 @@ def main():
     if not targets: p.error('Choose an explicit --target or --profile')
     if a.command=='run':
         if len(targets)!=1: p.error('run accepts one target; use matrix for several')
-        result=run(targets[0],a.scenario.resolve(),a.app.resolve(),a.out,a.timeout)
+        result=run(targets[0],a.scenario.resolve(),a.app.resolve(),a.out,a.timeout,a.seed,a.video)
         print(result['status']); return 0 if result['status']=='verified' else 2
     result=matrix(targets,a.scenario.resolve(),a.app.resolve(),a.out,a.timeout)
     print(json.dumps(result,indent=2)); return 0 if all(r['status']=='verified' for r in result['targets']) else 2

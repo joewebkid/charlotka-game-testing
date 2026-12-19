@@ -16,7 +16,7 @@ def sha(path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--version', default='0.2.0')
+    parser.add_argument('--version', default='0.2.1')
     parser.add_argument('--no-archive', action='store_true')
     args = parser.parse_args()
     provenance = SKILL / 'references/source-manifest.json'
