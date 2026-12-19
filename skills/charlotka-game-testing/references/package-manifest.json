@@ -24,7 +24,7 @@
     "requirements.txt": "53233e8dfbed17a27fb6404f34b68fe2a8d00d68c743c4e6f4ac073b2833bab2",
     "run.ps1": "38d0f3c8d2bed364456d57dec511203384e61fc6af0c50cac99cb19dcdcec228",
     "run.sh": "796bf8f42cfeeffc2b3f32ba04d2b0202b6bfc4fd473b7446da2124c3ef477a9",
-    "scripts/adapters.py": "0ee765e0ec60d4d13fb32176c23a318f1c9664915bd08f3b269ba31d19c20cc9",
+    "scripts/adapters.py": "6eb3a3d058e7c80b514be319cef7f8b6272f9a981fca986b55db6a9e65399561",
     "scripts/bootstrap.py": "b79756f4bb711e165bf40a2a9d48032635c78d632c8bcd6ff4b14bc3e1483e3c",
     "scripts/bridge.py": "d1b2d4bf881d991a5250c6dac515145a6aa525a29fb1ec79352876c389dbf527",
     "scripts/core-gates.py": "124c0039a9e03f3a959a57ed9ee3b58a74c47da7e2bde53acf41980b0c1e8a76",
